@@ -1,0 +1,912 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Herm}{Herm}
+\DeclareMathOperator{\Diag}{Diag}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\code}[1]{{\ttfamily\let\codeus\_\def\_{\codeus\allowbreak}#1}}
+
+\title[Morse-spectral rigidity of the Schr\"odinger equation]{Morse-spectral rigidity of the linear Schr\"odinger equation on projective state space}
+\author{Tom Maciejewski}
+\address{Independent researcher, New Jersey, USA}
+\email{tommaciejewski4@gmail.com}
+\subjclass[2020]{81P05, 81Q05, 58E05, 37K06}
+\keywords{Schr\"odinger equation, nonlinear quantum mechanics, projective Hilbert space,
+Morse theory, stationary states, logarithmic Schr\"odinger equation}
+
+\begin{document}
+
+\begin{abstract}
+Derivations of the linearity of quantum time evolution typically invoke preservation of
+transition probabilities or the Fubini--Study metric on projective state space (Wigner;
+Kibble; Ashtekar--Schilling), bipartite entanglement with projective collapse and no-signaling
+(Gisin; Polchinski), operational state-effect cones, or identical-particle differential
+hierarchies (Svetlichny). Meanwhile, canonical symplectic Hamiltonian mechanics on
+$\mathbb{CP}^{n-1}$ admits broad families of $U(1)$-invariant nonlinear flows, including
+Weinberg's homogeneous nonlinear quantum mechanics, causal expectation nonlinearities, and the
+separable Bia\l{}ynicki-Birula--Mycielski logarithmic Schr\"odinger equation. We prove a
+single-system, metric-free, collapse-free characterization of the linear Schr\"odinger
+equation via Morse theory of stationary states. Equipping $\mathbb{C}^n$ ($n\ge2$) solely with
+its canonical symplectic form $\omega(u,v)=2\hbar\operatorname{Im}\langle u,v\rangle$, we show
+that a $C^2$ intrinsic energy functional $\mathcal{E}_0:\mathbb{CP}^{n-1}\to\mathbb{R}$
+generates linear Schr\"odinger dynamics $i\hbar\dot{\psi}=(\hat{H}_0+\hat{V})\psi$ if and only
+if, for a dense set of static Hermitian potentials $\hat{V}$ rendering the perturbed functional
+Morse, the system admits at most---hence by the Morse inequalities exactly---$n$ stationary
+rays, or equivalently never spawns a non-degenerate saddle of Morse index $1$. Polarization on
+two-dimensional subspaces extends this rigidity to arbitrary complex inner-product spaces and
+rules out the logarithmic Schr\"odinger nonlinearity via an exact Cauchy--Schwarz Hessian
+anisotropy bound on a nodeless Hermite state. An explicit nonlinear qubit Hamiltonian retaining
+exactly two stationary rays under every diagonal potential proves that non-commuting probes are
+essential.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Why is the time evolution of isolated quantum states governed by a linear differential
+equation $i\hbar\,d\psi/dt = \hat{H}\psi$,
+rather than by a more general conservative nonlinear wave equation? From the standpoint of
+classical Hamiltonian mechanics, linearity on Hilbert space is far from automatic. When a
+complex Hilbert space $\mathcal{H}$ is viewed as a real phase space equipped with the
+canonical symplectic form $\omega(u,v)=2\hbar\operatorname{Im}\langle u,v\rangle$, the linear
+Schr\"o\-dinger equation for a self-adjoint operator $\hat{H}$ is simply Hamilton's equation for
+the quadratic expectation functional $F(\psi)=\langle\psi,\hat{H}\psi\rangle$. Replacing $F$
+by any smooth real functional satisfying the scaling law $F(\lambda\psi)=|\lambda|^2 F(\psi)$
+($\lambda\in\mathbb{C}\setminus\{0\}$)---or, more generally, preserving $U(1)$ gauge
+invariance $F(e^{i\theta}\psi)=F(\psi)$ on normalized states---yields a perfectly conservative,
+norm-preserving, projectively well-defined symplectic Hamiltonian flow on the projective
+state space $\CP(\mathcal{H})$~\cite{Kibble,Weinberg,CMP,AshtekarSchilling}. Prominent
+examples include Weinberg's homogeneous nonlinear quantum mechanics~\cite{Weinberg},
+Gross--Pitaevskii and Hartree-type expectation nonlinearities, the causal state-dependent
+quantum field couplings of Kaplan and Rajendran~\cite{KaplanRajendran}, the current-algebra
+equations of Doebner and Goldin~\cite{DoebnerGoldin}, and the logarithmic Schr\"o\-dinger
+equation of Bia\l{}y\-nicki-Birula and Myciel\-ski~\cite{BBM}:
+\begin{equation}\label{eq:bbm-pde}
+  i\hbar\frac{\partial\psi}{\partial t}
+  = \left(-\frac{\hbar^2}{2m}\Delta + V(x) - b\ln|\psi(x)|^2\right)\psi(x)
+  \qquad (b\in\mathbb{R}\setminus\{0\}).
+\end{equation}
+
+Over the past century, several distinct foundational mechanisms have been introduced to single
+out the linear Schr\"odinger equation within broader classes of dynamics:
+\begin{enumerate}
+\item \emph{Metric and transition-probability reconstructions.} Combining Wigner's
+theorem~\cite{Wigner} and Barg\-mann's ray-lifting theory~\cite{Bargmann} with Stone's
+theorem~\cite{Stone} yields unitary evolution once time evolution is assumed upfront to
+preserve overlap probabilities $|\langle\phi,\psi\rangle|^2$. In geometric quantum
+mechanics~\cite{Kibble,CMP,Gibbons,AshtekarSchilling,BrodyHughston}, this postulate is
+encoded as preservation of the Fubini--Study metric $g_{\mathrm{FS}}$ alongside
+$\omega_{\mathrm{FS}}$, reducing the symplectomorphism group to
+$\operatorname{Sp}(2n)\cap\operatorname{O}(2n)$, namely $\operatorname{U}(n)$.
+\item \emph{Bipartite signaling and collapse arguments.} Gisin~\cite{Gisin},
+Polchinski~\cite{Polchinski}, and Jordan~\cite{Jordan} showed that generic Weinberg-type
+nonlinearities allow superluminal signaling across entangled states when combined with
+projective wavefunction collapse. However, as Polchinski~\cite{Polchinski} and later Kaplan
+and Rajendran~\cite{KaplanRajendran} demonstrated, expectation-value nonlinearities such as
+$F(\psi) = \langle\psi,\hat{H}_0\psi\rangle + \frac{g}{2}\langle\psi,\hat{O}\psi\rangle^2 / \|\psi\|^2$
+extended via reduced density matrices evade naive EPR signaling at the level of local
+expectation values.
+\item \emph{Separability of composite systems.} Requiring unentangled product states
+$\psi_A\otimes\psi_B$ of non-interacting subsystems to evolve independently eliminates
+power-law nonlinearities, yet famously leaves the logarithmic nonlinearity~\eqref{eq:bbm-pde}
+intact because $\ln|\psi_A\otimes\psi_B|^2 = \ln|\psi_A|^2 + \ln|\psi_B|^2$ splits
+additively~\cite{BBM,GoldinSvetlichny}. Eliminating~\eqref{eq:bbm-pde} via separability alone
+requires passing to hierarchies of local differential operators on symmetrized or
+antisymmetrized identical-particle spaces, as shown by Svetlichny~\cite{Svetlichny}.
+\item \emph{Operational probabilistic reconstructions.} Generalized probabilistic theory
+reconstructions~\cite{Hardy,CDP} deduce unitary kinematics from convex cones of mixed states,
+tomographic locality, and reversible transformations.
+\end{enumerate}
+
+The purpose of this paper is to prove that quantum linearity is already rigidly determined
+inside a \emph{single} isolated system---without any Riemannian metric, transition-probability
+postulate, wavefunction collapse, mixed-state convexity, bipartite entanglement, or identical
+particles---by a purely topological property of its stationary states.
+
+Recall that on $\CP^{n-1}$ ($n\ge2$), a smooth energy functional $\mathcal{E}:\CP^{n-1}\to\mathbb{R}$
+has stationary rays precisely at its critical points. Because the singular Betti numbers of
+$\CP^{n-1}$ are $b_{2k}(\CP^{n-1})=1$ for $0\le k\le n-1$ and $b_{2k+1}(\CP^{n-1})=0$, the
+Morse inequalities~\cite{Milnor} imply that every Morse function on $\CP^{n-1}$ possesses at
+least $\sum_{r=0}^{2n-2} b_r(\CP^{n-1}) = n$ critical points. In Section~II of his 1989
+treatise~\cite{Weinberg}, Weinberg noted via Lusternik--Schnirelmann theory that nonlinear
+quantum Hamiltonians on an $n$-level system must have at least $n$ stationary rays and
+observed in examples that additional stationary rays can bifurcate into existence, but did not
+investigate whether the absence of extra stationary rays forces linearity.
+
+In every standard nonlinear modification of quantum mechanics---from Weinberg's spin models to
+Gross--Pitaevskii, Doebner--Goldin, Kaplan--Rajendran, and~\eqref{eq:bbm-pde}---coupling the
+system to a static external potential or Zeeman field shifts the energy functional additively
+by a linear expectation term $\langle\psi,\hat{V}\psi\rangle/\|\psi\|^2$ with $\hat{V}$
+Hermitian. Our main theorem establishes that saturation of the topological lower bound of $n$
+stationary rays under generic static Hermitian probes is \emph{necessary and sufficient} for
+the intrinsic Hamiltonian to be a Hermitian quadratic form, and hence for the canonical
+symplectic dynamics to collapse to the linear Schr\"o\-dinger equation.
+
+\begin{theorem}[Morse-spectral rigidity of the linear Schr\"o\-dinger equation]\label{thm:main}
+Let $n\ge2$, let $\mathbb{C}^n$ carry the canonical real symplectic form
+$\omega(u,v)=2\hbar\operatorname{Im}\langle u,v\rangle$, and let
+$\mathcal{E}_0\in C^2(\CP^{n-1},\mathbb{R})$ be an intrinsic energy functional with
+homogeneous lift $F_0(\psi)=\|\psi\|^2\mathcal{E}_0([\psi])$ on $\mathbb{C}^n\setminus\{0\}$.
+For each static Hermitian potential $\hat{V}\in\Herm(\mathbb{C}^n)$, define the perturbed
+energy functional
+\begin{equation}\label{eq:EV}
+  \mathcal{E}_{\hat{V}}([\psi])
+  := \mathcal{E}_0([\psi]) + \frac{\langle\psi,\hat{V}\psi\rangle}{\|\psi\|^2}
+  \qquad ([\psi]\in\CP^{n-1}),
+\end{equation}
+generating the canonical symplectic evolution
+$i\hbar\,\dot{\psi} = \nabla_{\bar{\psi}} F_0(\psi) + \hat{V}\psi$. Then the following three
+statements are equivalent:
+\begin{enumerate}
+\item \emph{Linear Schr\"o\-dinger dynamics:} There exists a unique Hermitian operator
+$\hat{H}_0\in\Herm(\mathbb{C}^n)$ such that $F_0(\psi) = \langle\psi,\hat{H}_0\psi\rangle$
+for all $\psi\in\mathbb{C}^n\setminus\{0\}$, so that for every $\hat{V}\in\Herm(\mathbb{C}^n)$
+the equations of motion reduce to $i\hbar\,\dot{\psi} = (\hat{H}_0+\hat{V})\psi$.
+\item \emph{Morse tightness (no spurious stationary states):} There exists a dense subset
+$\mathcal{M}\subset\Herm(\mathbb{C}^n)$ of static potentials $\hat{V}$ for which
+$\mathcal{E}_{\hat{V}}$ is a Morse function on $\CP^{n-1}$ possessing at most---and hence
+by the Morse inequalities \emph{exactly}---$n$ stationary rays.
+\item \emph{Exclusion of index-$1$ saddles:} For every $\hat{V}\in\Herm(\mathbb{C}^n)$, the
+functional $\mathcal{E}_{\hat{V}}$ admits no non-degenerate critical point on $\CP^{n-1}$ of
+Morse index~$1$.
+\end{enumerate}
+\end{theorem}
+
+Geometrically, embedding $\CP^{n-1}$ into $\Herm_1(\mathbb{C}^n)\times\mathbb{R}$ as the
+graph mapping each unit vector $\psi$ to $(|\psi\rangle\langle\psi|,\allowbreak\,\mathcal{E}_0([\psi]))$
+over the projective moment map, Theorem~\ref{thm:main} characterizes affine graphs (linear
+quantum mechanics) in the spirit of Kuiper's theory of tight immersions~\cite{Kuiper}, using
+only non-vertical hyperplanes of unit slope along the energy axis and requiring only $C^2$
+regularity.
+
+Because Theorem~\ref{thm:main} holds already at $n=2$, Jordan--von Neumann polarization across
+two-dimensional complex subspaces immediately lifts the characterization to arbitrary
+(possibly infinite-dimensional) pre-Hilbert domains, such as the Schwartz space
+$\mathcal{S}(\mathbb{R}^d)\subset L^2(\mathbb{R}^d)$.
+
+\begin{corollary}[Infinite-dimensional polarization]\label{cor:infdim}
+Let $\mathcal{D}$ be a complex inner-product space with $\dim_{\mathbb{C}}\mathcal{D}\ge2$,
+and let $\mathcal{E}_0:\mathbb{P}(\mathcal{D})\to\mathbb{R}$ be a functional whose restriction
+$\mathcal{E}_0|_{\mathbb{P}(W)}$ belongs to $C^2(\mathbb{P}(W),\mathbb{R})$ and satisfies
+condition~(2) or~(3) of Theorem~\ref{thm:main} on every two-dimensional complex subspace
+$W\subset\mathcal{D}$. Then $F_0(\psi):=\|\psi\|^2\mathcal{E}_0([\psi])$ (with $F_0(0):=0$)
+satisfies $F_0(\psi)=B(\psi,\psi)$ for a unique Hermitian sesquilinear form
+$B:\mathcal{D}\times\mathcal{D}\to\mathbb{C}$.
+\end{corollary}
+
+As a concrete infinite-dimensional application, Corollary~\ref{cor:infdim} eliminates the
+Bia\l{}y\-nicki-Bi\-ru\-la--My\-ciel\-ski logarithmic nonlinearity~\eqref{eq:bbm-pde} for a single
+particle in one spatial dimension, without invoking multi-particle hierarchies or identical
+particles.
+
+\begin{theorem}[Morse bifurcation of the logarithmic Schr\"o\-dinger functional]\label{thm:bbm}
+For $m>0$ and $b\in\mathbb{R}\setminus\{0\}$, consider the logarithmic Schr\"o\-dinger energy
+functional on normalized Schwartz wavefunctions $\psi\in\mathcal{S}(\mathbb{R})$,
+$\|\psi\|_{L^2}=1$:
+\begin{equation}\label{eq:bbm-energy}
+  \mathcal{E}_0^{\mathrm{BBM}}([\psi])
+  := \int_{-\infty}^{\infty}\left(\frac{\hbar^2}{2m}|\psi'(x)|^2
+     - b\,|\psi(x)|^2\ln|\psi(x)|^2\right)dx .
+\end{equation}
+Let $W:=\operatorname{span}\{\psi_0,\psi_1\}\subset\mathcal{S}(\mathbb{R})$ be the
+two-dimensional subspace spanned by the two lowest normalized Hermite functions
+$\psi_0(x)=\pi^{-1/4}e^{-x^2/2}$ and $\psi_1(x)=\sqrt{2}\,x\,\pi^{-1/4}e^{-x^2/2}$. On an
+open neighborhood $U\subset\mathbb{P}(W)\cong S^2$ of the nodeless state
+$[\psi_*]=[(\psi_0+i\psi_1)/\sqrt{2}]$, the restriction $\mathcal{E}_0^{\mathrm{BBM}}|_U$ is
+$C^\infty$, and there exists a non-empty open ball of Hermitian potentials
+$\hat{V}\in\Herm(W)$ for which $\mathcal{E}_0^{\mathrm{BBM}}|_{\mathbb{P}(W)} + \langle\hat{V}\rangle$
+possesses a non-degenerate saddle of Morse index~$1$ near $[\psi_*]$ (so any Morse extension
+or perturbation on $\mathbb{P}(W)$ has at least $4$ stationary rays).
+\end{theorem}
+
+Finally, one may ask whether the full space $\Herm(\mathbb{C}^n)$ of static Hermitian probes in
+Theorem~\ref{thm:main} can be weakened to \emph{commuting} (diagonal) scalar potentials
+$\hat{V}=\operatorname{diag}(v_1,\dots,v_n)$ coupled solely to the probabilities $|\psi_j|^2$
+in a fixed basis, as in classical configuration-space potentials $V(x)|\psi(x)|^2$. Our last
+result proves that Theorem~\ref{thm:main} is sharp in this respect: diagonal potentials alone
+cannot detect quantum nonlinearity.
+
+\begin{proposition}[Sharpness: insufficiency of commuting potential probes]\label{prop:sharp}
+Identify $[\psi]\in\CP^1\cong S^2$ with its Bloch vector
+$\mathbf{n}=(n_x,n_y,n_z)\in S^2$, where $n_\alpha=\langle\psi,\sigma_\alpha\psi\rangle/\|\psi\|^2$
+for the Pauli matrices $\sigma_x,\sigma_y,\sigma_z$, and define
+\begin{equation}\label{eq:counterexample}
+  \mathcal{E}_0([\psi]) := 10\,n_x + \frac{1}{2}\,n_z^2 .
+\end{equation}
+Then $\mathcal{E}_0\in C^\infty(\CP^1,\mathbb{R})$ is genuinely nonlinear (not of the form
+$\langle\psi,\hat{H}_0\psi\rangle/\|\psi\|^2$), yet for \emph{every} diagonal Hermitian
+matrix $\hat{V}=\operatorname{diag}(v_1,v_2)$ ($v_1,v_2\in\mathbb{R}$) the perturbed
+functional $\mathcal{E}_{\hat{V}}$ is a Morse function on $\CP^1$ with \emph{exactly $2$}
+critical points (one global maximum of index~$2$ and one global minimum of index~$0$). By
+contrast, the non-commuting static perturbation $\hat{V}=-9.5\,\sigma_x$ renders
+$\mathcal{E}_{\hat{V}}$ Morse on $\CP^1$ with \emph{exactly $4$} critical points of Morse
+indices $0,1,2,2$.
+\end{proposition}
+
+Table~\ref{tab:ledger} summarizes the structural assumptions of Theorem~\ref{thm:main} to
+make transparent that no hidden linearity or metric postulate enters the setup.
+
+\begin{table}[ht]
+\centering
+\caption{Structural and non-circularity ledger for Theorem~\ref{thm:main}.}\label{tab:ledger}
+\begin{tabular}{ll}
+\toprule
+Ingredient or postulate & Status in Theorem~\ref{thm:main} \\
+\midrule
+Superposition principle & Not assumed (proved) \\
+Fubini--Study metric $g_{\mathrm{FS}}$ or Wigner overlaps & Not assumed \\
+Wavefunction collapse, Born rule, or ensembles & Not assumed \\
+Composite systems $\mathcal{H}_A\otimes\mathcal{H}_B$ or no-signaling & Not assumed \\
+Identical-particle exchange symmetry & Not assumed \\
+Symplectic form $2\hbar\operatorname{Im}\langle u,v\rangle$ and $U(1)$ gauge & Assumed \\
+Static Hermitian probes $\hat{V}\in\Herm(\mathbb{C}^n)$ & Assumed (Prop.~\ref{prop:sharp}) \\
+At most $n$ stationary rays on dense $\mathcal{M}$ & Necessary and sufficient \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{\textbf{Ancillary verification.}}
+All proofs in Sections~2--5 are self-contained pen-and-paper arguments. As an independent
+check, the ancillary Python script \code{anc/verify.py} symbolically verifies in SymPy the
+projective Taylor expansions, Wirtinger chain-rule identities, exact Gaussian moments and
+Cauchy--Schwarz inequality of Theorem~\ref{thm:bbm}, and all critical points and Morse indices
+of Proposition~\ref{prop:sharp}.
+
+\section{Symplectic Hamiltonian Dynamics on Projective State Space}\label{sec:prelim}
+
+Throughout, $\langle u,v\rangle = \sum_{j=1}^n \bar{u}_j v_j$ denotes the standard Hermitian
+inner product on $\mathbb{C}^n$ (conjugate-linear in the first slot, $\mathbb{C}$-linear in
+the second), with norm $\|u\|=\sqrt{\langle u,u\rangle}$. Viewing $\mathbb{C}^n\cong\mathbb{R}^{2n}$
+with real coordinates $\psi_j = q_j + i p_j$ ($q_j,p_j\in\mathbb{R}$), the canonical real
+symplectic $2$-form is $\omega(u,v) := 2\hbar\operatorname{Im}\langle u,v\rangle
+= 2\hbar\sum_{j=1}^n (q_j^{(u)} p_j^{(v)} - p_j^{(u)} q_j^{(v)})$.
+For any real-valued function $F\in C^2(\mathbb{C}^n\setminus\{0\},\mathbb{R})$, define the
+Wirtinger operators $\partial_{\psi_j}:=\frac{1}{2}(\partial_{q_j}-i\partial_{p_j})$ and
+$\partial_{\bar{\psi}_j}:=\frac{1}{2}(\partial_{q_j}+i\partial_{p_j})$. Because $F$ is
+real-valued, $\overline{\partial_{\psi_j}F}=\partial_{\bar{\psi}_j}F$, so its real differential
+evaluated on any $v\in\mathbb{C}^n$ reads
+\[
+  dF_\psi(v)
+  = \sum_{j=1}^n \left(\frac{\partial F}{\partial\psi_j}(\psi)\,v_j
+    + \frac{\partial F}{\partial\bar{\psi}_j}(\psi)\,\bar{v}_j\right)
+  = 2\operatorname{Re}\langle \nabla_{\bar{\psi}} F(\psi),\,v\rangle,
+  \qquad (\nabla_{\bar{\psi}}F(\psi))_j := \frac{\partial F}{\partial\bar{\psi}_j}(\psi).
+\]
+Meanwhile, $\omega(\dot{\psi},v)=2\hbar\operatorname{Im}\langle\dot{\psi},v\rangle
+=2\operatorname{Re}\langle i\hbar\dot{\psi},v\rangle$. By non-degeneracy of $\operatorname{Re}\langle\cdot,\cdot\rangle$,
+Hamilton's equation $\omega(\dot{\psi},v)=dF_\psi(v)$ ($\forall\,v\in\mathbb{C}^n$) is
+equivalent to
+\begin{equation}\label{eq:hamilton}
+  i\hbar\frac{d\psi_j}{dt} = \frac{\partial F}{\partial\bar{\psi}_j}(\psi)
+  \qquad (j=1,\dots,n).
+\end{equation}
+
+Given $\mathcal{E}\in C^2(\CP^{n-1},\mathbb{R})$, let $\pi:\mathbb{C}^n\setminus\{0\}\to\CP^{n-1}$
+be the canonical projection $\psi\mapsto[\psi]$, which is a smooth submersion, and define the
+homogeneous degree-$(1,1)$ lift $F:\mathbb{C}^n\setminus\{0\}\to\mathbb{R}$ by
+$F(\psi):=\|\psi\|^2\mathcal{E}([\psi])$. Then $F\in C^2(\mathbb{C}^n\setminus\{0\},\mathbb{R})$
+satisfies $F(\lambda\psi)=|\lambda|^2 F(\psi)$ for all $\lambda\in\mathbb{C}\setminus\{0\}$.
+
+\begin{lemma}[Euler relations, norm conservation, and stationary rays]\label{lem:euler}
+Let $\mathcal{E}\in C^2(\CP^{n-1},\mathbb{R})$ and $F(\psi)=\|\psi\|^2\mathcal{E}([\psi])$ on
+$\mathbb{C}^n\setminus\{0\}$. Then:
+\begin{enumerate}
+\item For every $\psi\in\mathbb{C}^n\setminus\{0\}$ and $1\le j\le n$,
+\begin{equation}\label{eq:euler}
+  \sum_{k=1}^n \psi_k\frac{\partial F}{\partial\psi_k}(\psi)
+  = \sum_{k=1}^n \bar{\psi}_k\frac{\partial F}{\partial\bar{\psi}_k}(\psi)
+  = F(\psi), \qquad
+  \sum_{k=1}^n \psi_k\frac{\partial^2 F}{\partial\psi_j\partial\psi_k}(\psi) = 0.
+\end{equation}
+\item Every $C^1$ solution $\psi(t)$ of~\eqref{eq:hamilton} preserves $\|\psi(t)\|^2$, and the
+flow commutes with multiplication by any nonzero scalar $\lambda\in\mathbb{C}\setminus\{0\}$,
+hence descends to $\CP^{n-1}$.
+\item A ray $[\psi_0]\in\CP^{n-1}$ ($\|\psi_0\|=1$) is a critical point of $\mathcal{E}$ on
+$\CP^{n-1}$ if and only if $\nabla_{\bar{\psi}}F(\psi_0) = \mathcal{E}([\psi_0])\psi_0$, i.e.,
+$\psi(t)=e^{-i\mathcal{E}([\psi_0])t/\hbar}\psi_0$ is a stationary solution of~\eqref{eq:hamilton}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Differentiating $F(r\psi,r\bar{\psi})=r^2 F(\psi,\bar{\psi})$ in $r$ at $r=1$
+and $F(e^{i\theta}\psi,\allowbreak e^{-i\theta}\bar{\psi})=F(\psi,\bar{\psi})$ in $\theta$ at
+$\theta=0$ gives
+\[
+  \sum_{k=1}^n \left(\psi_k\frac{\partial F}{\partial\psi_k}
+    + \bar{\psi}_k\frac{\partial F}{\partial\bar{\psi}_k}\right) = 2F, \qquad
+  i\sum_{k=1}^n \left(\psi_k\frac{\partial F}{\partial\psi_k}
+    - \bar{\psi}_k\frac{\partial F}{\partial\bar{\psi}_k}\right) = 0.
+\]
+Dividing the second identity by $i$ and adding/subtracting with the first yields the first two
+equalities of~\eqref{eq:euler}. Differentiating $\sum_{k=1}^n \psi_k\partial_{\psi_k}F = F$
+with respect to $\psi_j$ gives $\partial_{\psi_j}F + \sum_{k=1}^n \psi_k\partial_{\psi_j}\partial_{\psi_k}F
+= \partial_{\psi_j}F$, yielding the final identity of~\eqref{eq:euler}.
+
+(2) Along any solution of~\eqref{eq:hamilton},~\eqref{eq:euler} gives
+$\frac{d}{dt}\|\psi(t)\|^2 = 2\operatorname{Re}\langle\psi,\dot{\psi}\rangle
+= \frac{2}{\hbar}\operatorname{Im}\langle\psi,\nabla_{\bar{\psi}}F(\psi)\rangle
+= \frac{2}{\hbar}\operatorname{Im}F(\psi) = 0$,
+since $F$ is real-valued. Differentiating $F(\lambda\psi,\allowbreak\bar{\lambda}\bar{\psi})=\lambda\bar{\lambda}F(\psi,\bar{\psi})$
+with respect to $\bar{\psi}_j$ gives $\bar{\lambda}\,\partial_{\bar{\psi}_j}F(\lambda\psi)
+=\lambda\bar{\lambda}\,\partial_{\bar{\psi}_j}F(\psi)$, so
+$\nabla_{\bar{\psi}}F(\lambda\psi)=\lambda\nabla_{\bar{\psi}}F(\psi)$ for all
+$\lambda\in\mathbb{C}\setminus\{0\}$, whence $\psi(t)$ solves~\eqref{eq:hamilton} if and only
+if $\lambda\psi(t)$ solves~\eqref{eq:hamilton}.
+
+(3) Because $\pi|_{\mathbb{S}^{2n-1}}:\mathbb{S}^{2n-1}\to\CP^{n-1}$ is a submersion with
+vertical fiber $i\mathbb{R}\psi_0$ and horizontal complement
+$\psi_0^\perp = \{v\in\mathbb{C}^n : \allowbreak \langle\psi_0,v\rangle=0\} \cong T_{[\psi_0]}\CP^{n-1}$,
+and $F|_{\mathbb{S}^{2n-1}} = \mathcal{E}\circ\pi|_{\mathbb{S}^{2n-1}}$, the ray $[\psi_0]$
+is critical for $\mathcal{E}$ if and only if
+$dF_{\psi_0}(v) = 2\operatorname{Re}\langle\nabla_{\bar{\psi}}F(\psi_0),v\rangle = 0$
+for all $v\in\psi_0^\perp$. This holds if and only if $\nabla_{\bar{\psi}}F(\psi_0) = c\psi_0$
+for some $c\in\mathbb{C}$; taking the inner product with $\psi_0$ and applying~\eqref{eq:euler}
+fixes $c = \langle\psi_0,\nabla_{\bar{\psi}}F(\psi_0)\rangle = F(\psi_0) = \mathcal{E}([\psi_0])\in\mathbb{R}$,
+which is equivalent to $\psi(t)=e^{-i\mathcal{E}([\psi_0])t/\hbar}\psi_0$ solving~\eqref{eq:hamilton}.
+\end{proof}
+
+\section{Proof of Morse-Spectral Rigidity}\label{sec:proof-main}
+
+We now prove Theorem~\ref{thm:main} and Corollary~\ref{cor:infdim} in full detail.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Step 1: $(1)\implies(2)$ and $(1)\implies(3)$.}
+Assume $F_0(\psi) = \langle\psi,\hat{H}_0\psi\rangle$ for $\hat{H}_0\in\Herm(\mathbb{C}^n)$,
+so $\mathcal{E}_{\hat{V}}([\psi])$ has lift $F_{\hat{V}}(\psi) = \langle\psi,\hat{H}\psi\rangle$
+with $\hat{H}:=\hat{H}_0+\hat{V}$. Let $\mathcal{M}\subset\Herm(\mathbb{C}^n)$ be the set of
+$\hat{V}$ for which $\hat{H}_0+\hat{V}$ has $n$ distinct eigenvalues. Since the characteristic
+discriminant of $\hat{H}_0+\hat{V}$ is a polynomial on the real vector space
+$\Herm(\mathbb{C}^n)$ that does not vanish identically (for any orthonormal basis $\{u_k\}$,
+setting $\hat{V}$ to $-\hat{H}_0 + \sum_{k=1}^n k\,|u_k\rangle\langle u_k|$ gives eigenvalues
+$1<2<\dots<n$ and nonzero discriminant), $\mathcal{M}$ is open and dense in $\Herm(\mathbb{C}^n)$.
+
+For any $\hat{V}\in\Herm(\mathbb{C}^n)$, Lemma~\ref{lem:euler}(3) applied to
+$F(\psi)=\langle\psi,\hat{H}\psi\rangle$ (for which $\nabla_{\bar{\psi}}F(\psi)=\hat{H}\psi$)
+shows that $[\psi_0]$ ($\|\psi_0\|=1$) is a critical point of $\mathcal{E}_{\hat{V}}$ if and
+only if $\hat{H}\psi_0=\lambda\psi_0$ for $\lambda=\langle\psi_0,\hat{H}\psi_0\rangle$.
+\begin{itemize}
+\item If $\hat{V}\in\mathcal{M}$, let $\lambda_1<\lambda_2<\dots<\lambda_n$ be the simple
+eigenvalues of $\hat{H}$ with unit eigenvectors $e_1,\dots,e_n$. Every eigenvector is a scalar
+multiple of a unique $e_k$, so $\mathcal{E}_{\hat{V}}$ has \emph{exactly $n$} critical points
+$[e_1],\dots,[e_n]$ in $\CP^{n-1}$. Around $[e_k]$, parameterize $\CP^{n-1}$ by
+$z=(z_a)_{a\neq k}\in B_1(0)\subset\mathbb{C}^{n-1}$ via the unit-norm section
+$\psi(z) = \sqrt{1-|z|^2}\,e_k + \sum_{a\neq k} z_a e_a$, where $|z|^2 = \sum_{a\neq k} |z_a|^2$.
+Writing $z_a = x_a + i y_a$ ($x_a,y_a\in\mathbb{R}$), we obtain the exact identity
+\begin{equation}\label{eq:quad-morse}
+  \mathcal{E}_{\hat{V}}([\psi(z)])
+  = \lambda_k(1-|z|^2) + \sum_{a\neq k}\lambda_a|z_a|^2
+  = \lambda_k + \sum_{a\neq k}(\lambda_a-\lambda_k)(x_a^2 + y_a^2).
+\end{equation}
+Since $\lambda_a-\lambda_k\neq 0$ for all $a\neq k$, the real $(2n-2)\times(2n-2)$ Hessian of
+$\mathcal{E}_{\hat{V}}$ at $[e_k]$ is diagonal with nonzero eigenvalues $2(\lambda_a-\lambda_k)$
+(each of multiplicity~$2$). Thus $[e_k]$ is non-degenerate of even Morse index $2(k-1)$, so
+$\mathcal{E}_{\hat{V}}$ is Morse with $n$ critical points. This proves~$(2)$.
+\item For arbitrary $\hat{V}\in\Herm(\mathbb{C}^n)$ (possibly degenerate), if $[\psi_0]$ is a
+critical point corresponding to an eigenvalue $\lambda$ of geometric multiplicity $m\ge2$,
+then the projective eigenspace $\mathbb{P}(\ker(\hat{H}-\lambda I))\cong\CP^{m-1}$ is a
+smooth critical submanifold of positive real dimension $2m-2\ge2$ passing through $[\psi_0]$,
+so $[\psi_0]$ is a \emph{degenerate} critical point. If instead $m=1$,~\eqref{eq:quad-morse}
+shows that $[\psi_0]$ is non-degenerate with even Morse index $2\,\#\{a:\lambda_a<\lambda\}\neq 1$.
+Hence no $\hat{V}\in\Herm(\mathbb{C}^n)$ ever produces a non-degenerate critical point of
+Morse index~$1$, proving~$(3)$.
+\end{itemize}
+
+\emph{Step 2: $(2)\implies(3)$.}
+Suppose toward a contradiction that $(2)$ holds for a dense set $\mathcal{M}\subset\Herm(\mathbb{C}^n)$,
+while $(3)$ fails at some $\hat{V}_0\in\Herm(\mathbb{C}^n)$ and some non-degenerate critical
+point $[\psi_0]\in\CP^{n-1}$ of $\mathcal{E}_{\hat{V}_0}$ having Morse index~$1$. Choose smooth
+local real coordinates $y=(y_1,\dots,y_{2n-2})$ on a chart $W\subset\CP^{n-1}$ centered at
+$[\psi_0]$ ($y=0$). The gradient map $\Phi:\Herm(\mathbb{C}^n)\times W\to\mathbb{R}^{2n-2}$,
+$\Phi(\hat{V},y):=\nabla_y\mathcal{E}_{\hat{V}}(y)$, is $C^1$ (since $\mathcal{E}_0\in C^2$
+and $\hat{V}$ enters smoothly and linearly), satisfies $\Phi(\hat{V}_0,0)=0$, and has
+invertible partial Jacobian $D_y\Phi(\hat{V}_0,0)=\operatorname{Hess}_0(\mathcal{E}_{\hat{V}_0})$
+of signature $(2n-3,1)$. By the Implicit Function Theorem and continuity of eigenvalues of
+symmetric matrices, there exist an open neighborhood $\mathcal{U}\subset\Herm(\mathbb{C}^n)$ of
+$\hat{V}_0$ and a $C^1$ map $\hat{V}\mapsto y(\hat{V})\in W$ on $\mathcal{U}$ such that
+$y(\hat{V})$ is a non-degenerate critical point of $\mathcal{E}_{\hat{V}}$ of Morse index~$1$
+for every $\hat{V}\in\mathcal{U}$.
+
+Because $\mathcal{M}$ is dense in $\Herm(\mathbb{C}^n)$, we may pick $\hat{V}_*\in\mathcal{M}\cap\mathcal{U}$.
+Then $\mathcal{E}_{\hat{V}_*}$ is a Morse function on the compact manifold $\CP^{n-1}$. Let
+$c_r$ ($0\le r\le 2n-2$) denote the number of critical points of $\mathcal{E}_{\hat{V}_*}$ of
+Morse index~$r$. On the one hand, $y(\hat{V}_*)$ gives $c_1\ge1$. On the other hand, the
+singular homology of $\CP^{n-1}$ over $\mathbb{Q}$ has Betti numbers $b_{2k}(\CP^{n-1})=1$ for
+$k=0,1,\dots,n-1$ and $b_{2k+1}(\CP^{n-1})=0$~\cite[p.~27]{Milnor}. By the weak Morse
+inequalities $c_r\ge b_r(\CP^{n-1})$~\cite[Theorem~5.2]{Milnor}, we have $c_{2k}\ge1$ for each
+$0\le k\le n-1$, so the total number of critical points of $\mathcal{E}_{\hat{V}_*}$
+satisfies $\sum_{r=0}^{2n-2} c_r \ge c_1 + \sum_{k=0}^{n-1} c_{2k} \ge 1 + n > n$
+(indeed, $\sum_{r=0}^{2n-2}(-1)^r c_r = \chi(\CP^{n-1}) = n$ implies $\sum_{r=0}^{2n-2} c_r \ge n+2$),
+contradicting the assumption $\sum_r c_r \le n$ for $\hat{V}_*\in\mathcal{M}$. Thus $(2)\implies(3)$.
+
+\emph{Step 3: $(3)\implies(1)$ (elimination of the $(2,0)$-Hessian via Takagi cancellation).}
+Assume $(3)$ holds. Fix an arbitrary unit vector $\psi_0\in\mathbb{S}^{2n-1}$, extend it to an
+orthonormal basis $\{e_0,e_1,\dots,e_{n-1}\}$ of $\mathbb{C}^n$ with $e_0=\psi_0$, and define
+the local chart $z=(z_1,\dots,z_{n-1})\in B_1(0)\subset\mathbb{C}^{n-1}\mapsto[\psi(z)]\in\CP^{n-1}$
+by
+\begin{equation}\label{eq:section}
+  \psi(z) := \sqrt{1-|z|^2}\,e_0 + \sum_{a=1}^{n-1} z_a e_a,
+  \qquad |z|^2 = \sum_{a=1}^{n-1} z_a\bar{z}_a .
+\end{equation}
+Since $\|\psi(z)\|^2\equiv1$, we have $\mathcal{E}_0([\psi(z)]) = F_0(\psi(z))$, which belongs
+to $C^2(B_1(0),\mathbb{R})$. Grouping the second-order Taylor polynomial of real-valued
+$g(z):=F_0(\psi(z))$ at $z=0$ into $(1,1)$, $(2,0)$, and $(0,2)$ Wirtinger components gives
+\begin{equation}\label{eq:taylor-F0}
+  F_0(\psi(z)) = F_0(e_0) + 2\operatorname{Re}\sum_{a=1}^{n-1}\bar{\alpha}_a z_a
+  + \sum_{a,b=1}^{n-1} K_{ab}\bar{z}_a z_b
+  + \operatorname{Re}\sum_{a,b=1}^{n-1} S_{ab} z_a z_b + o(|z|^2)
+  \qquad (z\to0),
+\end{equation}
+where $\alpha_a := \partial_{\bar{z}_a} g(0)\in\mathbb{C}$, the matrix $K\in\Herm(\mathbb{C}^{n-1})$
+has entries $K_{ab}:=\partial_{\bar{z}_a}\partial_{z_b} g(0)$, and the complex symmetric
+$(2,0)$-Hessian matrix $S = S^T\in\Sym_{\mathbb{C}}(n-1)$ has entries
+$S_{ab}:=\partial_{z_a}\partial_{z_b} g(0)$.
+
+Next, let $\hat{V}\in\Herm(\mathbb{C}^n)$ have matrix blocks in $\{e_0,e_1,\dots,e_{n-1}\}$
+given by $v_0:=\langle e_0,\hat{V}e_0\rangle\in\mathbb{R}$, $\eta_a:=\langle e_a,\hat{V}e_0\rangle\in\mathbb{C}$,
+and $(\hat{V}_\perp)_{ab}:=\langle e_a,\hat{V}e_b\rangle$ ($1\le a,b\le n-1$). Using
+$\sqrt{1-|z|^2}=1-\frac{1}{2}|z|^2+O(|z|^4)$, we expand the probe expectation at $z=0$:
+\begin{align}
+  \langle\psi(z),\hat{V}\psi(z)\rangle
+  &= v_0(1-|z|^2) + 2\sqrt{1-|z|^2}\,\operatorname{Re}\sum_{a=1}^{n-1}\bar{\eta}_a z_a
+     + \sum_{a,b=1}^{n-1}(\hat{V}_\perp)_{ab}\bar{z}_a z_b \nonumber\\
+  &= v_0 + 2\operatorname{Re}\sum_{a=1}^{n-1}\bar{\eta}_a z_a
+     + \sum_{a,b=1}^{n-1}(\hat{V}_\perp - v_0 I_{n-1})_{ab}\bar{z}_a z_b + O(|z|^3). \label{eq:taylor-V}
+\end{align}
+
+Suppose toward a contradiction that $S\neq 0$. By Autonne--Takagi factorization for complex
+symmetric matrices~\cite[Corollary~4.4.4(c)]{HornJohnson}, there exist a unitary matrix
+$U\in\operatorname{U}(n-1)$ and real singular values $\sigma_1\ge\sigma_2\ge\dots\ge\sigma_{n-1}\ge0$
+with $\sigma_1>0$ such that $U^T S U = \operatorname{diag}(\sigma_1,\dots,\sigma_{n-1})$.
+(Briefly, for completeness: $S\bar{S}$ is Hermitian positive semidefinite because
+$\langle x,S\bar{S}x\rangle = \|\bar{S}x\|^2\ge0$, and the antilinear involution $Jx:=\overline{Sx}/\sigma$
+on any eigenspace $E_{\sigma^2}(S\bar{S})$ with $\sigma>0$ admits fixed unit vectors
+$u=(y+Jy)/\|y+Jy\|$ satisfying $S\bar{u}=\sigma u$, allowing inductive unitary
+diagonalization.) Changing complex tangent coordinates via $z=Uw$ with $w_a = u_a + i v_a$
+($u_a,v_a\in\mathbb{R}$) gives
+$\operatorname{Re}(z^T S z) = \operatorname{Re}(w^T U^T S U w) = \sum_{a=1}^{n-1}\sigma_a(u_a^2 - v_a^2)$.
+Now define $\hat{V}\in\Herm(\mathbb{C}^n)$ by choosing $v_0 := 0$, $\eta_a := -\alpha_a$
+($1\le a\le n-1$), and $\hat{V}_\perp := -K + U\operatorname{diag}(\mu_1,\dots,\mu_{n-1})U^\dagger$,
+where $\mu_1:=0$ and $\mu_2=\dots=\mu_{n-1}:=2\sigma_1$ (vacuous when $n=2$). Summing~\eqref{eq:taylor-F0}
+and~\eqref{eq:taylor-V} cancels both the first-order term and $K$, giving
+\[
+  \mathcal{E}_{\hat{V}}([\psi(Uw)])
+  = F_0(e_0) + \sigma_1(u_1^2 - v_1^2)
+    + \sum_{a=2}^{n-1}\Big((2\sigma_1+\sigma_a)u_a^2 + (2\sigma_1-\sigma_a)v_a^2\Big) + o(|w|^2).
+\]
+Hence $w=0$ (i.e., $[\psi_0]$) is a critical point of $\mathcal{E}_{\hat{V}}$ whose real
+$(2n-2)\times(2n-2)$ Hessian in coordinates $(u_1,v_1,\dots,u_{n-1},v_{n-1})$ is diagonal with
+eigenvalues
+\begin{align*}
+  2\sigma_1 &> 0, & -2\sigma_1 &< 0, \\
+  2(2\sigma_1+\sigma_a) &\ge 4\sigma_1 > 0, &
+  2(2\sigma_1-\sigma_a) &\ge 2\sigma_1 > 0 \qquad (2\le a\le n-1).
+\end{align*}
+Every eigenvalue is nonzero and \emph{precisely one} eigenvalue ($-2\sigma_1$) is negative!
+Thus $[\psi_0]$ is a non-degenerate critical point of $\mathcal{E}_{\hat{V}}$ of Morse
+index~$1$, contradicting~$(3)$. We conclude that $S=0$ for every $\psi_0\in\mathbb{S}^{2n-1}$.
+
+\emph{Step 4: Wirtinger--Euler reduction and Cauchy linearity.}
+Using~\eqref{eq:section}, view $\psi(z, \bar{z}) = \sqrt{1-\sum_{c=1}^{n-1}z_c\bar{z}_c}\,e_0
++ \sum_{c=1}^{n-1} z_c e_c$. Differentiating with respect to the holomorphic variable $z_a$
+gives $\partial_{z_a}\overline{\psi_j(z,\bar{z})}\equiv 0$ for all $j$, while for
+$f(z,\bar{z}):=\sqrt{1-\sum_{c=1}^{n-1}z_c\bar{z}_c}$ we have
+$\partial_{z_a} f = -\bar{z}_a/(2f)$ and $\partial_{z_a}\partial_{z_b} f = -\bar{z}_a\bar{z}_b/(4f^3)$,
+both of which vanish at $z=0$! Consequently, at $z=0$ we have $\partial_{z_a}\psi(0)=e_a$ and
+$\partial_{z_a}\partial_{z_b}\psi(0)=0$. Applying the Wirtinger chain rule to
+$g(z,\bar{z})=F_0(\psi(z,\bar{z}),\overline{\psi(z,\bar{z})})$ at $z=0$ yields
+\[
+  0 = S_{ab} = \left.\frac{\partial^2 g}{\partial z_a\partial z_b}\right|_{z=0}
+  = \sum_{j,k=1}^n \frac{\partial^2 F_0}{\partial\psi_j\partial\psi_k}(\psi_0)\,(e_a)_j(e_b)_k
+  \qquad (1\le a,b\le n-1).
+\]
+Thus the symmetric $\mathbb{C}$-bilinear form
+$T_{\psi_0}(u,v):=\sum_{j,k=1}^n (\partial_{\psi_j}\partial_{\psi_k}F_0(\psi_0))u_j v_k$
+vanishes identically on $\psi_0^\perp\times\psi_0^\perp$. Meanwhile, the second Euler identity
+in~\eqref{eq:euler} implies $T_{\psi_0}(\psi_0,v)=0$ for \emph{every} $v\in\mathbb{C}^n$.
+Decomposing any $u,v\in\mathbb{C}^n$ as $u=c_1\psi_0+u_\perp$, $v=c_2\psi_0+v_\perp$
+($u_\perp,v_\perp\in\psi_0^\perp$) gives
+$T_{\psi_0}(u,v) = c_1 T_{\psi_0}(\psi_0,v) + c_2 T_{\psi_0}(u_\perp,\psi_0) + T_{\psi_0}(u_\perp,v_\perp) = 0$.
+Setting $u=v$ and polarizing shows $\partial_{\psi_j}\partial_{\psi_k}F_0(\psi_0)=0$ for all
+$1\le j,k\le n$ and all $\psi_0\in\mathbb{S}^{2n-1}$, hence for all $\psi\in\mathbb{C}^n\setminus\{0\}$
+by homogeneity. Taking complex conjugates of real-valued $F_0$ yields
+$\partial_{\bar{\psi}_j}\partial_{\bar{\psi}_k}F_0(\psi)=0$ everywhere on
+$\mathbb{C}^n\setminus\{0\}$.
+
+Now fix $j\in\{1,\dots,n\}$ and set $g_j(\psi):=\partial_{\bar{\psi}_j}F_0(\psi)$, which lies
+in $C^1(\mathbb{C}^n\setminus\{0\},\mathbb{C})$.
+By what we just proved, $\partial_{\bar{\psi}_k}g_j = \partial_{\bar{\psi}_k}\partial_{\bar{\psi}_j}F_0 = 0$
+everywhere on $\mathbb{C}^n\setminus\{0\}$, and by Lemma~\ref{lem:euler}(2)'s proof,
+$g_j(\lambda\psi)=\lambda g_j(\psi)$ for all $\lambda\in\mathbb{C}\setminus\{0\}$. Let
+$u,v\in\mathbb{C}^n\setminus\{0\}$ be arbitrary:
+\begin{itemize}
+\item If $u$ and $v$ are $\mathbb{C}$-linearly dependent, write $v=\lambda u$ ($\lambda\in\mathbb{C}$).
+If $1+\lambda\neq0$, homogeneity gives $g_j(u+v)=g_j((1+\lambda)u)=(1+\lambda)g_j(u)=g_j(u)+g_j(v)$.
+\item If $u$ and $v$ are $\mathbb{C}$-linearly independent (which exist since $n\ge2$), then
+$u+\zeta v\neq 0$ \emph{for every $\zeta\in\mathbb{C}$}. Define $h:\mathbb{C}\to\mathbb{C}$ by
+$h(\zeta):=g_j(u+\zeta v)$. Because $u+\zeta v\in\mathbb{C}^n\setminus\{0\}$ for all
+$\zeta\in\mathbb{C}$ and $g_j\in C^1(\mathbb{C}^n\setminus\{0\})$, we have $h\in C^1(\mathbb{C})$
+and
+\[
+  \frac{\partial h}{\partial\bar{\zeta}}(\zeta)
+  = \sum_{k=1}^n \frac{\partial g_j}{\partial\psi_k}(u+\zeta v)\frac{\partial(u_k+\zeta v_k)}{\partial\bar{\zeta}}
+    + \sum_{k=1}^n \frac{\partial g_j}{\partial\bar{\psi}_k}(u+\zeta v)\,\bar{v}_k = 0
+  \qquad \forall\,\zeta\in\mathbb{C}.
+\]
+Thus $h$ satisfies the Cauchy--Riemann equations everywhere on $\mathbb{C}$ with continuous
+first partials, so $h$ is an entire holomorphic function on $\mathbb{C}$. Moreover, for all
+$|\zeta|\ge R := \frac{2\|u\|}{\|v\|}+1$, the vector $v+\zeta^{-1}u$ satisfies
+$\frac{1}{2}\|v\|\le\|v+\zeta^{-1}u\|\le\frac{3}{2}\|v\|$, hence lies in the compact shell
+$K_v := \{w\in\mathbb{C}^n : \frac{1}{2}\|v\|\le\|w\|\le\frac{3}{2}\|v\|\}$ inside
+$\mathbb{C}^n\setminus\{0\}$.
+Setting $M:=\max_{w\in K_v}|g_j(w)|<\infty$, homogeneity gives
+$|h(\zeta)| = |g_j(\zeta(v+\zeta^{-1}u))| = |\zeta|\cdot|g_j(v+\zeta^{-1}u)| \le M|\zeta|$
+for all $|\zeta|\ge R$.
+By Cauchy's integral estimate on circles $|\zeta|=r\to\infty$, $|h^{(m)}(0)|\le m!\,M r^{1-m}\to0$
+for every integer $m\ge2$, so $h(\zeta)=A+B\zeta$ is affine! Setting $\zeta=0$ gives
+$A=h(0)=g_j(u)$, while $\lim_{\zeta\to\infty}h(\zeta)/\zeta = \lim_{\zeta\to\infty}g_j(v+\zeta^{-1}u) = g_j(v)$
+gives $B=g_j(v)$. Evaluating at $\zeta=1$ yields $g_j(u+v)=h(1)=g_j(u)+g_j(v)$.
+\end{itemize}
+Extending $g_j(0):=0$ (which also covers $v=-u$ since $g_j(u)+g_j(-u)=g_j(u)-g_j(u)=0$), each
+$g_j:\mathbb{C}^n\to\mathbb{C}$ is $\mathbb{C}$-linear, so there exist constants
+$H_{jk}\in\mathbb{C}$ such that $g_j(\psi)=\sum_{k=1}^n H_{jk}\psi_k$. By~\eqref{eq:euler},
+$F_0(\psi) = \sum_{j=1}^n \bar{\psi}_j g_j(\psi) = \sum_{j,k=1}^n H_{jk}\bar{\psi}_j\psi_k = \langle\psi,\hat{H}_0\psi\rangle$.
+Since $F_0(\psi)\in\mathbb{R}$ for all $\psi\in\mathbb{C}^n$, we have
+$\langle\psi,(\hat{H}_0-\hat{H}_0^\dagger)\psi\rangle = 0$ for all $\psi\in\mathbb{C}^n$;
+polarizing $\psi=u+v$ and $\psi=u+iv$ forces $\hat{H}_0^\dagger=\hat{H}_0$ and simultaneously
+establishes uniqueness of $\hat{H}_0$. This proves~$(1)$ and completes Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:infdim}]
+For any two vectors $u,v\in\mathcal{D}$, choose a two-dimensional complex subspace
+$W\subset\mathcal{D}$ containing $u$ and $v$. By Theorem~\ref{thm:main} applied to $W\cong\mathbb{C}^2$,
+$F_0|_W$ is a Hermitian quadratic form, so $F_0(\lambda u)=|\lambda|^2 F_0(u)$ for all
+$\lambda\in\mathbb{C}$ and $F_0$ satisfies the parallelogram identity
+\begin{equation}\label{eq:parallelogram}
+  F_0(x+y) + F_0(x-y) = 2F_0(x) + 2F_0(y) \qquad \forall\,x,y\in\mathcal{D}.
+\end{equation}
+Following Jordan and von Neumann~\cite{JordanVonNeumann}, define $B:\mathcal{D}\times\mathcal{D}\to\mathbb{C}$
+by polarization: $B(u,v) := \frac{1}{4}[F_0(u+v) - F_0(u-v) - i F_0(u+iv) + i F_0(u-iv)]$.
+Immediate inspection using $F_0(-x)=F_0(x)$ and $F_0(ix)=F_0(x)$ gives $B(v,u)=\overline{B(u,v)}$,
+$B(u,u)=F_0(u)$, and $B(u,iv)=iB(u,v)$. To verify additivity $B(u,v_1+v_2)=B(u,v_1)+B(u,v_2)$
+for arbitrary $u,v_1,v_2\in\mathcal{D}$, set $R(x,y):=\frac{1}{4}(F_0(x+y)-F_0(x-y))=\operatorname{Re}B(x,y)$.
+Applying~\eqref{eq:parallelogram} to $(u+v_1, v_2)$ and subtracting~\eqref{eq:parallelogram}
+for $(u-v_1, v_2)$ yields
+\begin{align*}
+  \big[F_0(u+v_1+v_2)+F_0(u+v_1-v_2)\big] &- \big[F_0(u-v_1-v_2)+F_0(u-v_1+v_2)\big] \\
+  &= 2F_0(u+v_1) - 2F_0(u-v_1) = 8 R(u,v_1).
+\end{align*}
+Adding the same identity with $v_1$ and $v_2$ interchanged cancels $F_0(u+v_1-v_2)$ against
+$-F_0(u-v_2+v_1)$ and $-F_0(u-v_1+v_2)$ against $F_0(u+v_2-v_1)$, leaving
+$2\big(F_0(u+v_1+v_2)-F_0(u-v_1-v_2)\big) = 8 R(u,v_1)+8 R(u,v_2)$, i.e.,
+$R(u,v_1+v_2)=R(u,v_1)+R(u,v_2)$. Since $B(u,v)=R(u,v)-i R(u,iv)$, we obtain
+$B(u,v_1+v_2)=B(u,v_1)+B(u,v_2)$, hence $B(u,qv)=qB(u,v)$ for all $q\in\mathbb{Q}$. Finally,
+for fixed $u,v\in\mathcal{D}$, restricting to a two-dimensional subspace $W\supset\{u,v\}$
+where $F_0|_W$ is already a Hermitian quadratic form shows that $t\mapsto B(u,tv)$ ($t\in\mathbb{R}$)
+is continuous, so $B(u,tv)=tB(u,v)$ for all $t\in\mathbb{R}$, hence $B(u,\lambda v)=\lambda B(u,v)$
+for all $\lambda\in\mathbb{C}$. Uniqueness follows from the polarization formula.
+\end{proof}
+
+\section{Ruling Out the Logarithmic Schr\"o\-dinger Equation}\label{sec:bbm}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bbm}]
+Parameterize unit vectors in $W=\operatorname{span}\{\psi_0,\psi_1\}$ (modulo global phase) on
+the open coordinate patch $(\theta,\phi)\in(0,\pi)\times(0,\pi)$ of $\mathbb{P}(W)\cong S^2$ by
+$\psi_{\theta,\phi}(x) = \cos(\theta/2)\,\psi_0(x) + \sin(\theta/2)\,e^{i\phi}\psi_1(x)$,
+so that $(\theta,\phi)=(\frac{\pi}{2},\frac{\pi}{2})$ corresponds to $\psi_*=(\psi_0+i\psi_1)/\sqrt{2}$.
+Substituting $\psi_0(x)=\pi^{-1/4}e^{-x^2/2}$ and $\psi_1(x)=\sqrt{2}\,x\,\pi^{-1/4}e^{-x^2/2}$,
+the spatial probability density is
+\begin{equation}\label{eq:rho-bbm}
+\begin{aligned}
+  \rho(x;\theta,\phi) &:= |\psi_{\theta,\phi}(x)|^2
+    = \frac{e^{-x^2}}{\sqrt{\pi}}\,P(x;\theta,\phi), \\
+  P(x;\theta,\phi) &:= 2\sin^2\frac{\theta}{2}\,x^2
+    + \sqrt{2}\sin\theta\cos\phi\,x + \cos^2\frac{\theta}{2}.
+\end{aligned}
+\end{equation}
+Viewed as a quadratic polynomial in $x\in\mathbb{R}$, $P(x;\theta,\phi)$ has discriminant
+$\Delta(\theta,\phi) = 2\sin^2\theta\cos^2\phi - 8\sin^2\frac{\theta}{2}\cos^2\frac{\theta}{2}
+= 2\sin^2\theta(\cos^2\phi - 1) = -2\sin^2\theta\sin^2\phi$.
+On the compact-closure open square $U:=(\frac{\pi}{4},\frac{3\pi}{4})\times(\frac{\pi}{4},\frac{3\pi}{4})$,
+we have $\sin\theta\ge\frac{1}{\sqrt{2}}$ and $\sin\phi\ge\frac{1}{\sqrt{2}}$, so
+$\Delta(\theta,\phi)\le -\frac{1}{2}<0$; completing the square in~\eqref{eq:rho-bbm} yields
+uniform bounds $c_1(1+x^2)e^{-x^2} \le \rho(x;\theta,\phi) \le c_2(1+x^2)e^{-x^2}$
+for all $(\theta,\phi)\in U$ and $x\in\mathbb{R}$,
+for constants $0<c_1<c_2<\infty$. Because $|\ln\rho|\le C(1+x^2)$ and every partial derivative
+of $\rho$ with respect to $(\theta,\phi)$ is a polynomial in $x$ times $e^{-x^2}$ while
+$\rho^{-k}\le c_1^{-k}e^{kx^2}$ is dominated by the $e^{-(k+1)x^2}$ decay of $k+1$ numerator
+factors of $\partial^{\alpha}\rho$, Lebesgue dominated convergence implies that
+$\mathcal{N}(\theta,\phi) := -b\int_{-\infty}^{\infty} \rho(x;\theta,\phi)\ln\rho(x;\theta,\phi)\,dx$
+is $C^\infty$ on $U$. Meanwhile, the kinetic integral $\frac{\hbar^2}{2m}\int_{\mathbb{R}}|\psi_{\theta,\phi}'(x)|^2\,dx$
+is already a Hermitian quadratic form on $W$.
+
+Now relate the spherical coordinates $(\theta,\phi)$ near $(\frac{\pi}{2},\frac{\pi}{2})$ to
+the unit-sphere tangent chart~\eqref{eq:section} around $e_0:=\psi_* = \frac{\psi_0+i\psi_1}{\sqrt{2}}$,
+with orthogonal basis vector $e_1:=\frac{-\psi_0+i\psi_1}{\sqrt{2}}$ ($\langle e_0,e_1\rangle=0$).
+For $z=u+iv\in B_1(0)\subset\mathbb{C}$, write $\psi(z)=\sqrt{1-u^2-v^2}\,e_0 + (u+iv)e_1$.
+Direct expansion around $(\theta,\phi)=(\frac{\pi}{2}+\tau,\,\frac{\pi}{2}+\varphi)$ gives
+\begin{align*}
+  \psi_{\frac{\pi}{2}+\tau,\frac{\pi}{2}+\varphi}
+  &= \frac{1}{\sqrt{2}}\left(1-\frac{\tau}{2}-\frac{\tau^2}{8}\right)\psi_0 \\
+  &\quad + \frac{i}{\sqrt{2}}\left(1+\frac{\tau}{2}-\frac{\tau^2}{8}\right)
+     \left(1+i\varphi-\frac{\varphi^2}{2}\right)\psi_1 + O(|(\tau,\varphi)|^3) \\
+  &= e^{i(\frac{\varphi}{2}+\frac{\tau\varphi}{4})}\left[\left(1-\frac{\tau^2+\varphi^2}{8}\right)e_0
+     + \left(\frac{\tau}{2} + i\frac{\varphi}{2}\right)e_1\right] + O(|(\tau,\varphi)|^3).
+\end{align*}
+Dropping the irrelevant global phase $e^{i(\frac{\varphi}{2}+\frac{\tau\varphi}{4})}$ (since $\mathcal{E}_0^{\mathrm{BBM}}$
+depends only on the ray $[\psi]$), comparison with
+$\psi(u+iv) = (1-\frac{u^2+v^2}{2})e_0 + (u+iv)e_1 + O(|(u,v)|^4)$
+shows that $(u,v) = (\frac{\tau}{2},\,\frac{\varphi}{2}) + O(|(\tau,\varphi)|^3)$. Therefore,
+at $(\theta,\phi)=(\frac{\pi}{2},\frac{\pi}{2})$ (corresponding to $(u,v)=(0,0)$, where the
+Hermitian kinetic term has zero $(2,0)$-Hessian by Step~1 of Theorem~\ref{thm:main}), the
+$(2,0)$-Hessian coefficient $2\operatorname{Re}S_{11}$---namely
+$(\partial_u^2 - \partial_v^2)\mathcal{E}_0^{\mathrm{BBM}}([\psi(u+iv)])$ at $(0,0)$---equals
+$4(\partial_\theta^2 - \partial_\phi^2)\mathcal{N}(\frac{\pi}{2},\frac{\pi}{2})$.
+
+Since $\int_{-\infty}^{\infty}\rho(x;\theta,\phi)\,dx \equiv 1$, differentiating twice gives
+$\int_{-\infty}^{\infty}\partial_\alpha^2\rho\,dx = 0$ and hence
+\[
+  \partial_\alpha^2\mathcal{N}
+  = -b\int_{-\infty}^{\infty}(\ln\rho)\,\partial_\alpha^2\rho\,dx
+    - b\int_{-\infty}^{\infty}\frac{(\partial_\alpha\rho)^2}{\rho}\,dx
+  \qquad (\alpha\in\{\theta,\phi\}).
+\]
+Evaluating the derivatives of~\eqref{eq:rho-bbm} at $(\theta,\phi)=(\frac{\pi}{2},\frac{\pi}{2})$
+(where $\sin\theta=\sin\phi=1$, $\cos\theta=\cos\phi=0$, and $\cos^2\frac{\pi}{4}=\sin^2\frac{\pi}{4}=\frac{1}{2}$)
+gives:
+\begin{align*}
+  \rho_0(x) &= \frac{e^{-x^2}}{\sqrt{\pi}}\left(x^2+\frac{1}{2}\right), &
+  \partial_\theta\rho &= \frac{e^{-x^2}}{\sqrt{\pi}}\left(x^2-\frac{1}{2}\right), \\
+  \partial_\phi\rho &= -\frac{e^{-x^2}}{\sqrt{\pi}}\sqrt{2}\,x, &
+  \partial_\theta^2\rho &\equiv 0, \qquad \partial_\phi^2\rho \equiv 0.
+\end{align*}
+Both second derivatives $\partial_\theta^2\rho$ and $\partial_\phi^2\rho$ vanish identically at
+$(\frac{\pi}{2},\frac{\pi}{2})$! Using the polynomial division identity
+$2x^2 - (x^2-\frac{1}{2})^2 = -x^4 + 3x^2 - \frac{1}{4} = -(x^2+\frac{1}{2})(x^2-\frac{7}{2}) - 2$,
+we obtain
+\begin{align*}
+  \frac{\partial_\theta^2\mathcal{N} - \partial_\phi^2\mathcal{N}}{b}\left(\frac{\pi}{2},\frac{\pi}{2}\right)
+  &= \frac{1}{\sqrt{\pi}}\int_{-\infty}^{\infty} e^{-x^2}\,\frac{2x^2 - (x^2-1/2)^2}{x^2+1/2}\,dx \\
+  &= \mathbb{E}_G\!\left[-x^2 + \frac{7}{2} - \frac{4}{1+2x^2}\right]
+   = 3 - \mathbb{E}_G\!\left[\frac{4}{1+2x^2}\right],
+\end{align*}
+where $\mathbb{E}_G[f] := \pi^{-1/2}\int_{-\infty}^{\infty} e^{-x^2}f(x)\,dx$ has Gaussian
+moments $\mathbb{E}_G[1]=1$, $\mathbb{E}_G[x^2]=\frac{1}{2}$, and
+$\mathbb{E}_G[x^4]=\frac{3}{4}$. Rewriting $\frac{4}{1+2x^2} = 4 - \frac{8x^2}{1+2x^2}$ and
+applying Cauchy--Schwarz in $L^2(d\mu_G)$ to the linearly independent functions
+$f_1(x) = 2\sqrt{2}\,|x|(1+2x^2)^{-1/2}$ and $f_2(x) = |x|(1+2x^2)^{1/2}$
+gives the strict bound
+\[
+  \mathbb{E}_G\!\left[\frac{8x^2}{1+2x^2}\right]
+  > \frac{\big(\mathbb{E}_G[f_1 f_2]\big)^2}{\mathbb{E}_G[f_2^2]}
+  = \frac{\big(2\sqrt{2}\,\mathbb{E}_G[x^2]\big)^2}{\mathbb{E}_G[x^2 + 2x^4]}
+  = \frac{8\cdot(1/2)^2}{1/2 + 2\cdot(3/4)}
+  = \frac{2}{2} = 1,
+\]
+whence $b^{-1}(\partial_\theta^2\mathcal{N} - \partial_\phi^2\mathcal{N})(\frac{\pi}{2},\frac{\pi}{2})
+= -1 + \mathbb{E}_G[8x^2/(1+2x^2)] > 0$.
+Since $b\neq 0$, we have $S_{11}\neq 0$ at $[\psi_*]$. Repeating Step~3 of the proof of
+Theorem~\ref{thm:main} on $W\cong\mathbb{C}^2$ constructs $\hat{V}_0\in\Herm(W)$ for which
+$[\psi_*]$ is a non-degenerate critical point of Morse index~$1$, and by structural stability
+(Step~2 of Theorem~\ref{thm:main}) this index-$1$ saddle persists on an open ball of potentials
+$\hat{V}\in\Herm(W)$.
+\end{proof}
+
+\section{Sharpness of Non-Commuting Probes}\label{sec:sharpness}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharp}]
+For $\psi=(\psi_1,\psi_2)^T\in\mathbb{C}^2\setminus\{0\}$, the homogeneous lift of~\eqref{eq:counterexample}
+is
+\[
+  F_0(\psi) = 10(\bar{\psi}_1\psi_2 + \bar{\psi}_2\psi_1)
+  + \frac{(|\psi_1|^2 - |\psi_2|^2)^2}{2(|\psi_1|^2 + |\psi_2|^2)} ,
+\]
+whose second term has nonzero $(2,0)$-derivative $\partial_{\psi_1}^2 F_0(\psi)\not\equiv 0$
+(explicitly, at $\psi=(1,1)^T/\sqrt{2}$, i.e., $\mathbf{n}=(1,0,0)$, expanding in
+$\mathbf{n}=(\sqrt{1-n_y^2-n_z^2},\,n_y,\,n_z)$ gives $\mathcal{E}_0(\mathbf{n})=10 - 5n_y^2 - \frac{9}{2}n_z^2 + O(|(n_y,n_z)|^4)$
+with distinct principal Hessians $-10\neq -9$). Hence $\mathcal{E}_0$ is not a Hermitian
+quadratic form on $\mathbb{C}^2$.
+
+Now let $\hat{V}=\operatorname{diag}(v_1,v_2)$ be an arbitrary diagonal Hermitian matrix. Set
+$v_0:=\frac{v_1+v_2}{2}$ and $B_z:=\frac{v_1-v_2}{2}\in\mathbb{R}$; then
+$\langle\psi,\hat{V}\psi\rangle/\|\psi\|^2 = v_0 + B_z n_z$, so on the unit sphere
+$S^2=\{n_x^2+n_y^2+n_z^2=1\}\subset\mathbb{R}^3$, we have
+$\mathcal{E}_{\hat{V}}(\mathbf{n}) = v_0 + 10\,n_x + B_z n_z + \frac{1}{2}\,n_z^2$.
+By Lagrange multipliers, $\mathbf{n}\in S^2$ is a critical point of $\mathcal{E}_{\hat{V}}$ if
+and only if $(10,\,0,\,B_z+n_z)=\lambda(n_x,n_y,n_z)$ for some $\lambda\in\mathbb{R}$. Since
+$10\neq 0$, we must have $n_x\neq 0$ and $\lambda=10/n_x\neq 0$, which forces $n_y=0$! Thus
+every critical point lies on the great circle $n_y=0$ away from the poles $(0,0,\pm1)$.
+Parameterizing the two open semicircles of $\{n_y=0, n_x\neq 0\}$ in spherical coordinates
+$(\theta,\phi)$ ($\theta\in(0,\pi)$) by $\phi=0$ ($n_x=\sin\theta>0, n_z=\cos\theta$) and
+$\phi=\pi$ ($n_x=-\sin\theta<0, n_z=\cos\theta$):
+\begin{itemize}
+\item On the semicircle $\phi=0$ ($\theta\in(0,\pi)$), the remaining equation $B_z+n_z=\lambda n_z = \frac{10}{n_x}n_z$
+reads $h_+(\theta) := 10\cot\theta - \cos\theta = B_z$, with derivative
+$h_+'(\theta) = -10/\sin^2\theta + \sin\theta = -(10 - \sin^3\theta)/\sin^2\theta \le -9/\sin^2\theta < 0$
+for all $\theta\in(0,\pi)$,
+while $\lim_{\theta\to 0^+}h_+(\theta)=+\infty$ and $\lim_{\theta\to\pi^-}h_+(\theta)=-\infty$.
+By the Intermediate Value Theorem and strict monotonicity, there is \emph{uniquely one} root
+$\theta_+(B_z)\in(0,\pi)$. At $(\theta_+,0)$, computing the spherical Hessian of
+$\mathcal{E}_{\hat{V}}(\theta,\phi)=v_0+10\sin\theta\cos\phi+B_z\cos\theta+\frac{1}{2}\cos^2\theta$
+using $B_z=10\cot\theta_+-\cos\theta_+$ gives $\partial_\theta\partial_\phi\mathcal{E}_{\hat{V}}=0$,
+$\partial_\phi^2\mathcal{E}_{\hat{V}}=-10\sin\theta_+<0$, and
+$\partial_\theta^2\mathcal{E}_{\hat{V}}=(\sin^3\theta_+ - 10)/\sin\theta_+<0$, so it is
+a non-degenerate maximum (Morse index~$2$).
+\item On the semicircle $\phi=\pi$ ($\theta\in(0,\pi)$), $n_x=-\sin\theta$ gives
+$h_-(\theta) := -10\cot\theta - \cos\theta = B_z$, with derivative
+$h_-'(\theta) = 10/\sin^2\theta + \sin\theta = (10 + \sin^3\theta)/\sin^2\theta \ge 9/\sin^2\theta > 0$
+for all $\theta\in(0,\pi)$,
+ranging strictly monotonically from $-\infty$ to $+\infty$. Hence there is \emph{uniquely one}
+root $\theta_-(B_z)\in(0,\pi)$, where $\partial_\theta\partial_\phi\mathcal{E}_{\hat{V}}=0$,
+$\partial_\phi^2\mathcal{E}_{\hat{V}}=+10\sin\theta_->0$, and
+$\partial_\theta^2\mathcal{E}_{\hat{V}}=(10+\sin^3\theta_-)/\sin\theta_->0$ (non-degenerate
+minimum, Morse index~$0$).
+\end{itemize}
+Thus $\mathcal{E}_{\hat{V}}$ is Morse with \emph{exactly $2$} critical points on $\CP^1$ for
+every $\hat{V}\in\Diag(2)$.
+
+Finally, take the non-diagonal perturbation $\hat{V}=-9.5\,\sigma_x$, so that
+$\mathcal{E}_{\hat{V}}(\mathbf{n}) = \frac{1}{2}n_x + \frac{1}{2}n_z^2$. Here the Lagrange
+system $(\frac{1}{2},\,0,\,n_z)=\lambda(n_x,n_y,n_z)$ again forces $n_x\neq 0$, $\lambda=\frac{1}{2n_x}\neq 0$,
+and $n_y=0$, while $n_z = \lambda n_z$ splits into two branches:
+\begin{enumerate}
+\item $n_z=0 \implies n_x=\pm1$, giving two critical points $\mathbf{n}_1=(1,0,0)$ and
+$\mathbf{n}_2=(-1,0,0)$. Parameterizing $S^2$ near $(\pm1,0,0)$ by $(n_y,n_z)$ gives
+$\mathcal{E}_{\hat{V}} = \pm\frac{1}{2}\sqrt{1-n_y^2-n_z^2}+\frac{1}{2}n_z^2
+= \pm\frac{1}{2} \mp \frac{1}{4}n_y^2 + \frac{2\mp 1}{4}n_z^2 + O(|(n_y,n_z)|^4)$, so
+$\mathbf{n}_1=(1,0,0)$ has Hessian $\operatorname{diag}(-\frac{1}{2},+\frac{1}{2})$ (non-degenerate
+saddle, Morse index~$1$) and $\mathbf{n}_2=(-1,0,0)$ has Hessian $\operatorname{diag}(+\frac{1}{2},+\frac{3}{2})$
+(non-degenerate minimum, Morse index~$0$).
+\item $n_z\neq 0 \implies \lambda=1 \implies n_x=\frac{1}{2}$ and $n_z=\pm\frac{\sqrt{3}}{2}$,
+giving two additional critical points $\mathbf{n}_{3,4}=(\frac{1}{2},0,\pm\frac{\sqrt{3}}{2})$
+($\theta=\frac{\pi}{6},\frac{5\pi}{6}$, $\phi=0$), where the $(\theta,\phi)$ Hessian is
+$\operatorname{diag}(-\frac{3}{4},-\frac{1}{4})$ (two non-degenerate maxima, each of Morse
+index~$2$).
+\end{enumerate}
+Hence $\mathcal{E}_{-9.5\sigma_x}$ is Morse on $\CP^1$ with $4$ critical points of indices
+$0,1,2,2$.
+\end{proof}
+
+\subsection*{Code and verification archive}
+All proofs in this paper are self-contained pen-and-paper arguments. As an independent check,
+the standalone Python~3 script \code{anc/verify.py} (using only the Python standard library)
+verifies the projective Taylor expansion~\eqref{eq:taylor-V}, the Autonne--Takagi saddle
+eigenvalues, Jordan--von~Neumann polarization, the Hermite tangent-chart expansion and
+Cauchy--Schwarz moment ratio of Section~\ref{sec:bbm}, and all critical points and Morse
+indices in Section~\ref{sec:sharpness}. The source, verification script, and output log are
+archived at \href{https://doi.org/10.5281/zenodo.24895580}{doi:10.5281/\allowbreak zenodo.\allowbreak 24895580}
+and \url{https://github.com/tommac/morse-schrodinger-rigidity}.
+
+\begin{thebibliography}{99}
+
+\bibitem{AshtekarSchilling}
+A.~Ashtekar and T.~A. Schilling, Geometrical formulation of quantum mechanics, in
+\emph{On Einstein's Path: Essays in Honor of Engelbert Sch\"ucking}, ed.~A.~Harvey,
+Springer, New York, 1999, pp.~23--65,
+\href{https://doi.org/10.1007/978-1-4612-1422-9_3}{doi:10.1007/\allowbreak 978-1-4612-1422-9\_3}.
+
+\bibitem{Bargmann}
+V.~Bargmann, On unitary ray representations of continuous groups, \emph{Ann. of Math. (2)}
+\textbf{59} (1954), 1--46,
+\href{https://doi.org/10.2307/1969831}{doi:10.2307/\allowbreak 1969831}.
+
+\bibitem{BBM}
+I.~Bia\l{}ynicki-Birula and J.~Mycielski, Nonlinear wave mechanics, \emph{Ann. Physics}
+\textbf{100} (1976), 62--93,
+\href{https://doi.org/10.1016/0003-4916(76)90057-9}{doi:10.1016/\allowbreak 0003-4916(76)\allowbreak 90057-9}.
+
+\bibitem{BrodyHughston}
+D.~C. Brody and L.~P. Hughston, Geometric quantum mechanics, \emph{J. Geom. Phys.}
+\textbf{38} (2001), 19--53,
+\href{https://doi.org/10.1016/S0393-0440(00)00052-8}{doi:10.1016/\allowbreak S0393-0440(00)\allowbreak 00052-8}.
+
+\bibitem{CDP}
+G.~Chiribella, G.~M. D'Ariano, and P.~Perinotti, Informational derivation of quantum theory,
+\emph{Phys. Rev. A} \textbf{84} (2011), 012311,
+\href{https://doi.org/10.1103/PhysRevA.84.012311}{doi:10.1103/\allowbreak PhysRevA.84.012311}.
+
+\bibitem{CMP}
+R.~Cirelli, A.~Mani\`a, and L.~Pizzocchero, Quantum mechanics as an infinite-dimensional
+Hamiltonian system with uncertainty structure: Part~I, \emph{J. Math. Phys.} \textbf{31}
+(1990), 2891--2897,
+\href{https://doi.org/10.1063/1.528941}{doi:10.1063/\allowbreak 1.528941}.
+
+\bibitem{DoebnerGoldin}
+H.-D. Doebner and G.~A. Goldin, On a general nonlinear Schr\"odinger equation admitting
+diffusion currents, \emph{Phys. Lett. A} \textbf{162} (1992), 397--401,
+\href{https://doi.org/10.1016/0375-9601(92)90061-P}{doi:10.1016/\allowbreak 0375-9601(92)\allowbreak 90061-P}.
+
+\bibitem{Gibbons}
+G.~W. Gibbons, Typical states and density matrices, \emph{J. Geom. Phys.} \textbf{8} (1992),
+147--162,
+\href{https://doi.org/10.1016/0393-0440(92)90046-4}{doi:10.1016/\allowbreak 0393-0440(92)\allowbreak 90046-4}.
+
+\bibitem{Gisin}
+N.~Gisin, Weinberg's non-linear quantum mechanics and supraluminal communications,
+\emph{Phys. Lett. A} \textbf{143} (1990), 1--2,
+\href{https://doi.org/10.1016/0375-9601(90)90786-N}{doi:10.1016/\allowbreak 0375-9601(90)\allowbreak 90786-N}.
+
+\bibitem{GoldinSvetlichny}
+G.~A. Goldin and G.~Svetlichny, Nonlinear Schr\"odinger equations and the separation property,
+\emph{J. Math. Phys.} \textbf{35} (1994), 3322--3332,
+\href{https://doi.org/10.1063/1.530470}{doi:10.1063/\allowbreak 1.530470}.
+
+\bibitem{Hardy}
+L.~Hardy, Quantum theory from five reasonable axioms, preprint, 2001,
+\href{https://arxiv.org/abs/quant-ph/0101012}{arXiv:quant-ph/0101012}.
+
+\bibitem{HornJohnson}
+R.~A. Horn and C.~R. Johnson, \emph{Matrix Analysis}, 2nd~ed., Cambridge Univ. Press,
+Cambridge, 2012,
+\href{https://doi.org/10.1017/CBO9781139020411}{doi:10.1017/\allowbreak CBO9781139020411}.
+
+\bibitem{Jordan}
+T.~F. Jordan, Reconstructing a nonlinear dynamical framework for testing quantum mechanics,
+\emph{Ann. Physics} \textbf{225} (1993), 83--113,
+\href{https://doi.org/10.1006/aphy.1993.1053}{doi:10.1006/\allowbreak aphy.1993.1053}.
+
+\bibitem{JordanVonNeumann}
+P.~Jordan and J.~von~Neumann, On inner products in linear, metric spaces, \emph{Ann. of Math. (2)}
+\textbf{36} (1935), 719--723,
+\href{https://doi.org/10.2307/1968653}{doi:10.2307/\allowbreak 1968653}.
+
+\bibitem{KaplanRajendran}
+D.~E. Kaplan and S.~Rajendran, A causal framework for non-linear quantum mechanics,
+\emph{Phys. Rev. D} \textbf{105} (2022), 055002,
+\href{https://doi.org/10.1103/PhysRevD.105.055002}{doi:10.1103/\allowbreak PhysRevD.105.055002}.
+
+\bibitem{Kibble}
+T.~W.~B. Kibble, Geometrization of quantum mechanics, \emph{Comm. Math. Phys.} \textbf{65}
+(1979), 189--201,
+\href{https://doi.org/10.1007/BF01225149}{doi:10.1007/\allowbreak BF01225149}.
+
+\bibitem{Kuiper}
+N.~H. Kuiper, Minimal total absolute curvature for immersions, \emph{Invent. Math.} \textbf{10}
+(1970), 209--238,
+\href{https://doi.org/10.1007/BF01403250}{doi:10.1007/\allowbreak BF01403250}.
+
+\bibitem{Milnor}
+J.~Milnor, \emph{Morse Theory}, Annals of Mathematics Studies, Vol.~51, Princeton Univ. Press,
+Princeton, NJ, 1963,
+\href{https://doi.org/10.1515/9781400881802}{doi:10.1515/\allowbreak 9781400881802}.
+
+\bibitem{Polchinski}
+J.~Polchinski, Weinberg's nonlinear quantum mechanics and the Einstein--Podolsky--Rosen
+paradox, \emph{Phys. Rev. Lett.} \textbf{66} (1991), 397--400,
+\href{https://doi.org/10.1103/PhysRevLett.66.397}{doi:10.1103/\allowbreak PhysRevLett.66.397}.
+
+\bibitem{Stone}
+M.~H. Stone, On one-parameter unitary groups in Hilbert space, \emph{Ann. of Math. (2)}
+\textbf{33} (1932), 643--648,
+\href{https://doi.org/10.2307/1968538}{doi:10.2307/\allowbreak 1968538}.
+
+\bibitem{Svetlichny}
+G.~Svetlichny, On linearity of separating multiparticle differential Schr\"odinger operators
+for identical particles, \emph{J. Math. Phys.} \textbf{45} (2004), 959--964,
+\href{https://doi.org/10.1063/1.1646449}{doi:10.1063/\allowbreak 1.1646449}.
+
+\bibitem{Weinberg}
+S.~Weinberg, Testing quantum mechanics, \emph{Ann. Physics} \textbf{194} (1989), 336--386,
+\href{https://doi.org/10.1016/0003-4916(89)90276-5}{doi:10.1016/\allowbreak 0003-4916(89)\allowbreak 90276-5}.
+
+\bibitem{Wigner}
+E.~P. Wigner, \emph{Gruppentheorie und ihre Anwendung auf die Quantenmechanik der Atomspektren},
+Vieweg, Braunschweig, 1931,
+\href{https://doi.org/10.1007/978-3-663-02555-9}{doi:10.1007/\allowbreak 978-3-663-02555-9}.
+
+\end{thebibliography}
+
+\end{document}

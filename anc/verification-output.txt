@@ -1,0 +1,5 @@
+$ python3 anc/verify.py
+[PASS] Sections 2 & 3: Projective expansion, Takagi index-1 saddle, and polarization verified.
+[PASS] Section 4: BBM tangent chart relation and Cauchy-Schwarz Gaussian bound verified.
+[PASS] Section 5: All critical points and Morse indices (0, 1, 2, 2) verified.
+ALL CHECKS PASSED.

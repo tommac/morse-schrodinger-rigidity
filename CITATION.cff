@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Morse-spectral rigidity of the linear Schr\\\"odinger equation on projective state space"
+version: "1.0.0"
+repository-code: "https://github.com/tommac/morse-schrodinger-rigidity"
+license: CC-BY-4.0
+authors:
+  - family-names: "Maciejewski"
+    given-names: "Tom"
+    orcid: "https://orcid.org/0009-0004-5702-5302"
+doi: "10.5281/zenodo.24895580"
+keywords:
+  - "Schr\\\"odinger equation"
+  - "nonlinear quantum mechanics"
+  - "projective Hilbert space"
+  - "Morse theory"
+  - "stationary states"
+  - "logarithmic Schr\\\"odinger equation"
+preferred-citation:
+  type: generic
+  title: "Morse-spectral rigidity of the linear Schr\\\"odinger equation on projective state space"
+  authors:
+    - family-names: "Maciejewski"
+      given-names: "Tom"
+      orcid: "https://orcid.org/0009-0004-5702-5302"
+  year: 2026
+  notes: "Preprint"
+  doi: "10.5281/zenodo.24895580"
