@@ -1,5 +1,7 @@
 $ python3 anc/verify.py
-[PASS] Sections 2 & 3: Projective expansion, Takagi index-1 saddle, and polarization verified.
-[PASS] Section 4: BBM tangent chart relation and Cauchy-Schwarz Gaussian bound verified.
-[PASS] Section 5: All critical points and Morse indices (0, 1, 2, 2) verified.
+Runtime: Python 3.14.6 (macOS-26.7.3-arm64-arm-64bit-Mach-O)
+[PASS] Projective probe series over Q[v0,eta_re,v_perp,r2][[t]]/(t^5), Wirtinger section check, and 4*Re(S_11) identity (fd max_res=4.64e-11 < 1e-10).
+[PASS] Autonne-Takagi Q(i) involution (including repeated singular values), Hessian bounds, and symbolic 18-variable Jordan-von Neumann polarization.
+[PASS] BBM Q[x] identity, moment recursion, and quadrature (b^-1 Re S_11 = 0.377281830325 > 0, mom_err=1.11e-15 < 1e-14).
+[PASS] Qubit probe counterexample: diagonal monotonicity (max_res=1.75e-15 < 1e-13) and exact Q Hessians for indices (0, 1, 2, 2).
 ALL CHECKS PASSED.
